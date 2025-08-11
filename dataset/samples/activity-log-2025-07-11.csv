@@ -1,0 +1,9 @@
+Timestamp,Type,Severity,User,Action,Details,IP,Status
+2024-01-15T08:47:15.000Z,alert,critical,System,Malware Detection,Advanced persistent threat detected in banking module - Process ID 2847,,success
+2024-01-15T08:45:45.000Z,upload,medium,analyst@kathsec.np,File Upload,Uploaded suspicious.exe for analysis - File size: 2.4MB,192.168.1.45,success
+2024-01-15T08:43:22.000Z,auth,high,admin@kathsec.np,Failed Login Attempt,Multiple failed authentication attempts detected,203.112.45.67,failed
+2024-01-15T08:40:18.000Z,security,medium,System,Behavioral Anomaly,Unusual access patterns detected for user: finance@kathsec.np,,success
+2024-01-15T08:37:33.000Z,system,low,System,Process Monitor,High CPU usage detected in chrome.exe - Process ID 1247,,success
+2024-01-15T08:35:15.000Z,upload,low,analyst@kathsec.np,File Analysis Complete,Analysis completed for document.pdf - Threat score: 15/100,,success
+2024-01-15T08:33:45.000Z,auth,low,finance@kathsec.np,User Login,Successful login from new device,192.168.1.78,success
+2024-01-15T08:30:22.000Z,alert,high,System,Network Intrusion,Suspicious network activity detected from external IP,45.123.67.89,success

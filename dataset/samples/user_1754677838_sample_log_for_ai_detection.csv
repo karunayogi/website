@@ -1,0 +1,6 @@
+timestamp,event
+2025-08-08 10:01:23,User login from unusual IP
+2025-08-08 10:05:45,File access attempt denied
+2025-08-08 10:10:11,Multiple failed logins
+2025-08-08 10:12:39,Process spawned by cmd.exe
+2025-08-08 10:15:00,Sensitive data read by background process

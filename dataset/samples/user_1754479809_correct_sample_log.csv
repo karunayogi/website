@@ -1,0 +1,4 @@
+timestamp,cpu_usage,mem_usage,file_access_count,network_connections
+2025-08-05 10:00:00,15.2,45.0,10,5
+2025-08-05 10:01:00,20.3,47.2,12,7
+2025-08-05 10:02:00,19.1,46.5,9,6

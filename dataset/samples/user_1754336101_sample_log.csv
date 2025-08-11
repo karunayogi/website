@@ -1,0 +1,5 @@
+cpu_usage,memory_usage,thread_count,network_io
+45,1200,45,300
+88,4500,120,700
+30,800,30,100
+60,3100,80,400

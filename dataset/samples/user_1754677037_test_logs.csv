@@ -1,0 +1,9 @@
+timestamp,event,process,activity
+2025-08-07 13:45:22,login,cmd.exe,User logged in from internal IP
+2025-08-07 13:45:28,execute,mimikatz.exe,Credential harvesting tool run
+2025-08-07 13:45:31,access,secret.docx,Confidential document opened
+2025-08-07 13:45:40,upload,filezilla.exe,Large file transferred to external IP
+2025-08-07 13:45:45,connect,remote_shell.exe,Remote session initiated
+2025-08-07 13:45:49,phish_attempt,spoofed_email.exe,Fake email with malicious link
+2025-08-07 13:45:54,cloud,awscli.exe,S3 bucket modified
+2025-08-07 13:45:59,network,port_scan.exe,Multiple ports scanned rapidly

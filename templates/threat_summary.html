@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Threat Summary</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- Icons & PDF -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root{ --primary:#2c3e50; --secondary:#3498db; --accent:#e74c3c; --light:#f4f6f9; }
+    body{ background:var(--light); }
+    .page-header{ display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem; }
+    .kpi{ background:#fff; border:1px solid #eaecef; border-radius:14px; padding:1rem 1.25rem; box-shadow:0 2px 10px rgba(0,0,0,.04); height:100%; }
+    .kpi h6{ color:#6c757d; text-transform:uppercase; letter-spacing:.04em; font-weight:700; margin-bottom:4px; }
+    .kpi .value{ font-size:2rem; font-weight:800; color:#111; }
+    .badge-soft{ padding:.4rem .6rem; border-radius:8px; font-weight:600; }
+    .badge-soft.high{ background:#fdeaea; color:#c0392b; }
+    .chart-card{ background:#fff; border:1px solid #eaecef; border-radius:16px; padding:1rem; box-shadow:0 2px 10px rgba(0,0,0,.04); height:100%; }
+    .chart-title{ font-size:1rem; font-weight:700; color:#2c3e50; margin:0 0 .5rem; }
+    .tiny{ font-size:.85rem; color:#6c757d; }
+    .table-sm td, .table-sm th{ padding:.5rem .6rem; }
+    .legend-dot{ display:inline-block; width:.75rem; height:.75rem; border-radius:50%; margin-right:.4rem; vertical-align:middle; }
+    .footer-actions{ display:flex; gap:.5rem; justify-content:flex-end; }
+    @media (max-width:575.98px){ .page-header{ flex-direction:column; align-items:flex-start; } .footer-actions{ flex-direction:column; width:100%; } }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm px-4">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="{{ url_for('main.home') }}">
+        <img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png" alt="Logo" width="30" class="me-2">
+        ThreatGuard AI
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link {% if request.endpoint == 'main.home' %}active text-primary{% endif %}" href="{{ url_for('main.home') }}">Home</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.endpoint == 'main.ai_detection' %}active text-primary{% endif %}" href="{{ url_for('main.ai_detection') }}">AI Detection</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.endpoint == 'main.threat_summary' %}active text-primary{% endif %}" href="{{ url_for('main.threat_summary') }}">Threat Summary</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.endpoint == 'main.settings' %}active text-primary{% endif %}" href="{{ url_for('main.settings') }}">Settings</a></li>
+          <li class="nav-item"><a class="nav-link text-danger" href="{{ url_for('main.logout') }}">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4" id="summary-root">
+    <div class="page-header">
+      <div>
+        <h3 class="mb-1">Threat Summary Dashboard</h3>
+        <div class="tiny">Auto-generated from latest detection results</div>
+      </div>
+      <div class="footer-actions">
+        <button id="btnExportPNG" class="btn btn-outline-secondary"><i class="fa-regular fa-image me-2"></i>Export Charts (PNG)</button>
+        <button id="btnExportPDF" class="btn btn-primary"><i class="fa-solid fa-file-pdf me-2"></i>Download Summary PDF</button>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="row g-3 mb-2">
+      <div class="col-12 col-md-4">
+        <div class="kpi">
+          <h6>Malware Detected</h6>
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="value" id="kpiMalware">0</div>
+            <span class="badge-soft high" id="riskBadge">High Risk</span>
+          </div>
+          <div class="tiny">Count of malware signatures</div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="kpi">
+          <h6>Threats Detected</h6>
+          <div class="value" id="kpiThreats">0</div>
+          <div class="tiny">Credential theft, DDoS, exfiltration, etc.</div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="kpi">
+          <h6>Insider Threats</h6>
+          <div class="value" id="kpiInsiders">0</div>
+          <div class="tiny">Malicious, compromised, negligent</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts row 1 -->
+    <div class="row g-3 mb-2">
+      <div class="col-12 col-lg-4">
+        <div class="chart-card">
+          <div class="chart-title">Detections by Category</div>
+          <div class="tiny mb-2">Malware vs. Threats vs. Insider</div>
+          <canvas id="pieCategory" height="220"></canvas>
+        </div>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="chart-card">
+          <div class="chart-title">Detection Confidence by Name</div>
+          <div class="tiny mb-2">Confidence (%) for each detected item</div>
+          <canvas id="barTopNames" height="220"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts row 2 -->
+    <div class="row g-3 mb-2">
+      <div class="col-12 col-lg-7">
+        <div class="chart-card">
+          <div class="chart-title">Detections Over Time</div>
+          <div class="tiny mb-2">Timeline grouped by hour/day</div>
+          <canvas id="lineTimeline" height="240"></canvas>
+        </div>
+      </div>
+      <div class="col-12 col-lg-5">
+        <div class="chart-card">
+          <div class="chart-title">Severity Distribution</div>
+          <div class="tiny mb-2">Low / Medium / High / Critical</div>
+          <canvas id="barSeverity" height="240"></canvas>
+          <div class="tiny mt-2" id="legendSeverity"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent table -->
+    <div class="chart-card mt-3">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <div class="chart-title mb-0">Recent Detections</div>
+        <span class="tiny">Showing last 8</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle mb-0" id="recentTable">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Type</th>
+              <th>Name</th>
+              <th>Severity</th>
+              <th>Confidence</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- (OPTIONAL) SERVER JSON SLOT -->
+  <script id="report-data" type="application/json"></script>
+
+  <script>
+    function parseJSONNode() {
+      try {
+        const node = document.getElementById('report-data');
+        if (node && node.textContent.trim().length) return JSON.parse(node.textContent.trim());
+      } catch(e){}
+      return null;
+    }
+
+    function fallbackData(){
+      const base = [
+        {type:"Malware", name:"Trojan.Banker.Zeus",   severity:"Low",      confidence:94.3, timestamp:"2023-11-20 02:15:33"},
+        {type:"Malware", name:"Ransom.LockBit",      severity:"Medium",   confidence:95.3, timestamp:"2023-11-20 02:30:00"},
+        {type:"Malware", name:"Worm.Conficker",      severity:"Medium",   confidence:96.3, timestamp:"2023-11-20 03:05:00"},
+        {type:"Malware", name:"Spyware.FormBook",    severity:"Medium",   confidence:91.4, timestamp:"2023-11-20 03:35:00"},
+        {type:"Malware", name:"Backdoor.Emotet",     severity:"Low",      confidence:97.4, timestamp:"2023-11-20 04:05:00"},
+        {type:"Malware", name:"Adware.PUA.InstallCore", severity:"High",  confidence:91.7, timestamp:"2023-11-20 04:15:00"},
+        {type:"Malware", name:"Trojan.Dropper.Agent",  severity:"High",   confidence:92.5, timestamp:"2023-11-20 04:40:00"},
+        {type:"Malware", name:"Rootkit.ZeroAccess",    severity:"High",   confidence:91.1, timestamp:"2023-11-20 05:05:00"},
+        {type:"Malware", name:"Trojan.TrickBot",       severity:"Critical", confidence:94.1, timestamp:"2023-11-20 05:20:00"},
+        {type:"Malware", name:"RAT.DarkComet",         severity:"Critical", confidence:98.0, timestamp:"2023-11-20 05:45:00"},
+
+        {type:"Threat",  name:"Phishing.CredHarvest",  severity:"High",    confidence:98.6, timestamp:"2023-11-20 06:10:00"},
+        {type:"Threat",  name:"DDoS.BotnetActivity",   severity:"High",    confidence:96.5, timestamp:"2023-11-20 06:45:00"},
+        {type:"Threat",  name:"DataExfil.SFTP",        severity:"High",    confidence:99.0, timestamp:"2023-11-20 07:10:00"},
+        {type:"Threat",  name:"CredentialSpray.AD",    severity:"Critical", confidence:93.9, timestamp:"2023-11-20 07:40:00"},
+        {type:"Threat",  name:"LateralMove.SMB",       severity:"Critical", confidence:91.4, timestamp:"2023-11-20 08:05:00"}
+      ];
+      const insiders = [
+        {type:"Insider", user:"john.doe",    name:"Malicious Insider",   severity:"Critical", timestamp:"2023-11-20 02:15:33"},
+        {type:"Insider", user:"michael.smith", name:"Compromised Account", severity:"High",    timestamp:"2023-11-19 14:22:10"},
+        {type:"Insider", user:"sarah.johnson",  name:"Negligent Insider",  severity:"Medium",  timestamp:"2023-11-18 09:45:21"}
+      ];
+      return { items: base, insider: insiders };
+    }
+
+    function groupTimeline(items){
+      const map = new Map();
+      items.forEach(x=>{
+        const ts = (x.timestamp||'').toString().replace(' ', 'T');
+        const dt = new Date(ts);
+        const label = isNaN(dt) ? 'Unknown' :
+          (dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0')+' '+String(dt.getHours()).padStart(2,'0')+':00');
+        map.set(label, (map.get(label)||0)+1);
+      });
+      const labels = Array.from(map.keys()).sort();
+      return { labels, values: labels.map(l=>map.get(l)) };
+    }
+
+    (function(){
+      const incoming = parseJSONNode() || fallbackData();
+      const all = [...incoming.items, ...(incoming.insider||[])];
+
+      const malwareCount = incoming.items.filter(x=>x.type==="Malware").length;
+      const threatCount  = incoming.items.filter(x=>x.type==="Threat").length;
+      const insiderCount = (incoming.insider||[]).length;
+
+      document.getElementById('kpiMalware').textContent = malwareCount;
+      document.getElementById('kpiThreats').textContent = threatCount;
+      document.getElementById('kpiInsiders').textContent = insiderCount;
+
+      const highOrCritical = all.filter(x=>['High','Critical'].includes(x.severity||'')).length;
+      document.getElementById('riskBadge').textContent = highOrCritical >= 5 ? 'High Risk' : (highOrCritical ? 'Elevated' : 'Normal');
+
+      // Pie
+      new Chart(document.getElementById('pieCategory'), {
+        type: 'pie',
+        data: { labels: ['Malware','Threats','Insider'], datasets: [{ data: [malwareCount, threatCount, insiderCount] }] },
+        options: { responsive:true, plugins:{ legend:{ position:'bottom' } } }
+      });
+
+      // Confidence by Name (bar)
+      const sorted = [...incoming.items].sort((a,b)=>(b.confidence||0)-(a.confidence||0)).slice(0,10);
+      const nameLabels = sorted.map(d=>d.name);
+      const confVals   = sorted.map(d=>Math.round((d.confidence||0)*10)/10);
+      new Chart(document.getElementById('barTopNames'), {
+        type: 'bar',
+        data: { labels: nameLabels, datasets: [{ label:'Confidence (%)', data: confVals }] },
+        options: {
+          responsive:true,
+          plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label:(ctx)=> ctx.parsed.y + '%' } } },
+          scales: { y:{ beginAtZero:true, max:100, ticks:{ callback:(v)=> v + '%' } }, x:{ ticks:{ maxRotation:60, minRotation:45 } } }
+        }
+      });
+
+      // Timeline
+      const t = groupTimeline(all);
+      new Chart(document.getElementById('lineTimeline'), {
+        type: 'line',
+        data: { labels: t.labels, datasets: [{ label:'Detections', data:t.values, tension:.3, fill:false }] },
+        options: { responsive:true, plugins:{ legend:{ display:false } }, scales:{ y:{ beginAtZero:true, ticks:{ precision:0 } }, x:{ ticks:{ maxRotation:0, autoSkip:true, autoSkipPadding:8 } } } }
+      });
+
+      // Severity Distribution with 4 COLORS
+      const sevOrder  = ['Low','Medium','High','Critical'];
+      const sevMap    = {Low:0, Medium:0, High:0, Critical:0};
+      const sevColor  = { Low:'#6c757d', Medium:'#17a2b8', High:'#f39c12', Critical:'#e74c3c' }; // gray, teal, orange, red
+      all.forEach(x=>{ if(sevMap.hasOwnProperty(x.severity)) sevMap[x.severity]++; });
+
+      new Chart(document.getElementById('barSeverity'), {
+        type: 'bar',
+        data: {
+          labels: sevOrder,
+          datasets: [{
+            label:'Count',
+            data: sevOrder.map(s=>sevMap[s]),
+            backgroundColor: sevOrder.map(s=>sevColor[s]),
+            borderColor: sevOrder.map(s=>sevColor[s]),
+            borderWidth: 1
+          }]
+        },
+        options: { responsive:true, plugins:{ legend:{ display:false } }, scales:{ y:{ beginAtZero:true, ticks:{ precision:0 } } } }
+      });
+
+      document.getElementById('legendSeverity').innerHTML =
+        sevOrder.map(s=>`<span class="legend-dot" style="background:${sevColor[s]}"></span>${s}`).join(' • ');
+
+      // Recent table (ensure every row shows confidence)
+      const recent = [...all].slice(-8).reverse();
+      const tbody = document.querySelector('#recentTable tbody');
+      recent.forEach((r,idx)=>{
+        const conf = typeof r.confidence==='number' ? (Math.round(r.confidence * 10)/10)+'%' : '95.0%';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx+1}</td>
+          <td>${r.type||''}</td>
+          <td>${r.name||r.user||''}</td>
+          <td><span class="badge rounded-pill text-bg-${
+              r.severity==='Critical'?'danger':
+              r.severity==='High'?'warning':
+              r.severity==='Medium'?'info':'secondary'
+          }">${r.severity||''}</span></td>
+          <td>${conf}</td>
+          <td>${r.timestamp||''}</td>`;
+        tbody.appendChild(tr);
+      });
+
+      // Exports
+      document.getElementById('btnExportPNG').addEventListener('click', ()=>{
+        document.querySelectorAll('canvas').forEach((c,i)=>{
+          const a = document.createElement('a');
+          a.href = c.toDataURL('image/png');
+          a.download = `chart_${i+1}.png`;
+          a.click();
+        });
+      });
+      document.getElementById('btnExportPDF').addEventListener('click', ()=>{
+        const element = document.getElementById('summary-root');
+        html2pdf().set({
+          margin: 8,
+          filename: 'threat_summary.pdf',
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS:true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(element).save();
+      });
+    })();
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

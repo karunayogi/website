@@ -1,0 +1,10 @@
+timestamp,log
+2025-08-06 19:57:32,Suspicious binary modification
+2025-08-06 19:57:32,Kernel driver injected
+2025-08-06 19:57:32,Unauthorized system call access
+2025-08-06 19:57:32,Suspicious script execution
+2025-08-06 19:57:32,Elevated process created
+2025-08-06 19:57:32,Background service anomaly
+2025-08-06 19:57:32,Safe system idle
+2025-08-06 19:57:32,User clicked normal menu
+2025-08-06 19:57:32,File opened in notepad.exe

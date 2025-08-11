@@ -1,0 +1,21 @@
+Date,Transaction ID,Description,Category,Amount,Currency,Balance,Account Number,Transaction Type,Remarks
+2025-07-08,TXN123456,Salary Deposit,Income,5000.00,USD,7500.00,1234567890,Credit,Monthly Salary
+2025-07-07,TXN123457,Grocery Store Purchase,Groceries,-52.75,USD,2500.00,1234567890,Debit,Whole Foods Market
+2025-07-06,TXN123458,Electric Bill,Utilities,-95.00,USD,2552.75,1234567890,Debit,July Electric Bill
+2025-07-06,TXN123459,Internet Bill,Utilities,-40.00,USD,2647.75,1234567890,Debit,Internet Provider
+2025-07-05,TXN123460,ATM Withdrawal,Cash,-200.00,USD,2687.75,1234567890,Debit,ATM: 5th Ave
+2025-07-04,TXN123461,Coffee Shop,Cafe,-7.50,USD,2887.75,1234567890,Debit,Daily coffee
+2025-07-03,TXN123462,Amazon Purchase,Shopping,-120.99,USD,2895.25,1234567890,Debit,Books and Accessories
+2025-07-02,TXN123463,Transfer to Savings,Savings,-300.00,USD,3016.24,1234567890,Transfer,To savings account
+2025-07-01,TXN123464,Mobile Recharge,Utilities,-15.00,USD,3316.24,1234567890,Debit,Mobile top-up
+2025-06-30,TXN123465,Interest Credit,Income,12.50,USD,3331.24,1234567890,Credit,Quarterly Interest
+2025-06-29,TXN123466,Cinema Tickets,Entertainment,-24.00,USD,3318.74,1234567890,Debit,Movie Night
+2025-06-28,TXN123467,Gym Membership,Fitness,-45.00,USD,3342.74,1234567890,Debit,Monthly Fee
+2025-06-27,TXN123468,Uber Ride,Transport,-13.80,USD,3387.74,1234567890,Debit,Trip to downtown
+2025-06-26,TXN123469,Pharmacy Purchase,Health,-28.50,USD,3401.54,1234567890,Debit,Medication
+2025-06-25,TXN123470,Freelance Payment,Income,220.00,USD,3430.04,1234567890,Credit,Client: WebWork Inc.
+2025-06-24,TXN123471,Restaurant Dinner,Food,-68.20,USD,3210.04,1234567890,Debit,Dinner with friends
+2025-06-23,TXN123472,Netflix Subscription,Entertainment,-15.99,USD,3278.24,1234567890,Debit,Monthly subscription
+2025-06-22,TXN123473,Transfer from Checking,Transfer,100.00,USD,3294.23,1234567890,Credit,From main checking
+2025-06-21,TXN123474,Charity Donation,Donation,-50.00,USD,3194.23,1234567890,Debit,To Local Shelter
+2025-06-20,TXN123475,Clothing Store Purchase,Shopping,-89.95,USD,3244.23,1234567890,Debit,Summer clothes

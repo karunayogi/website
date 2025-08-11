@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Threat Report PDF</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h2 { text-align: center; }
+        .summary { margin-top: 20px; }
+        .summary p { margin: 6px 0; }
+        .table { margin-top: 20px; border-collapse: collapse; width: 100%; }
+        .table th, .table td { border: 1px solid #000; padding: 8px; text-align: left; }
+        .table th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h2>ThreatGuard AI – Threat Report</h2>
+    <div class="summary">
+        <p><strong>Risk Level:</strong> {{ report.risk_level }}</p>
+        <p><strong>Total Logs Analyzed:</strong> {{ report.total_rows }}</p>
+        <p><strong>Total Anomalies:</strong> {{ report.anomaly_count }}</p>
+        <p><strong>Average LOF Score:</strong> {{ report.avg_score }}</p>
+    </div>
+    <h3>Anomaly Details</h3>
+    <table class="table">
+        <tr><th>Timestamp</th><th>Score</th></tr>
+        {% for row in report.anomalies %}
+        <tr><td>{{ row.timestamp }}</td><td>{{ row.score }}</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

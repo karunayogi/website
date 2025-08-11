@@ -1,0 +1,44 @@
+<!-- {% extends 'base.html' %}
+{% block title %}Threat Report – ThreatGuard AI{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2 class="fw-bold mb-3">📑 Threat Report</h2>
+
+  {% if report %}
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <p><strong>Risk Level:</strong> 
+          <span class="badge 
+            {% if report.risk_level == 'High' %}bg-danger
+            {% elif report.risk_level == 'Medium' %}bg-warning
+            {% else %}bg-success
+            {% endif %}">
+            {{ report.risk_level }}
+          </span>
+        </p>
+        <p><strong>Average Anomaly Score:</strong> {{ report.avg_score }}</p>
+        <p><strong>Total Log Entries:</strong> {{ report.total_rows }}</p>
+        <p><strong>Anomalies Detected:</strong> {{ report.anomaly_count }}</p>
+      </div>
+    </div>
+
+    <h5 class="fw-semibold">🔍 Anomaly Details</h5>
+    <ul class="list-group mb-4">
+      {% for item in report.anomalies %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span>🕒 {{ item.timestamp }}</span>
+          <span>⚠️ Score: <strong>{{ item.score }}</strong></span>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('main.report_pdf') }}" class="btn btn-outline-primary">
+      📄 Download PDF Report
+    </a>
+  
+  {% else %}
+    <div class="alert alert-warning">No report data available. Please upload a system log first.</div>
+  {% endif %}
+</div>
+{% endblock %} -->

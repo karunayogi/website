@@ -1,0 +1,32 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm px-4">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="{{ url_for('main.home') }}">
+      <img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png" alt="Logo" width="30" class="me-2">
+      ThreatGuard AI
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'main.home' %}active text-primary{% endif %}" href="{{ url_for('main.home') }}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'main.ai_detection' %}active text-primary{% endif %}" href="{{ url_for('main.ai_detection') }}">AI Detection</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'main.risk_analysis' %}active text-primary{% endif %}" href="{{ url_for('main.threat_summary') }}">Threat Summary Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'main.settings' %}active text-primary{% endif %}" href="{{ url_for('main.settings') }}">Settings</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-danger" href="{{ url_for('main.logout') }}">Logout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

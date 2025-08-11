@@ -1,0 +1,6 @@
+timestamp,log
+2025-08-06 19:51:42,Suspicious process started: winword.exe
+2025-08-06 19:51:42,Safe activity detected: explorer.exe
+2025-08-06 19:51:42,Unexpected registry access: regedit.exe
+2025-08-06 19:51:42,Anomalous network traffic: powershell.exe
+2025-08-06 19:51:42,Standard usage pattern: notepad.exe

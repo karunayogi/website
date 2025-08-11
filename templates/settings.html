@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-4">
+
+  <!-- Flash Message (Top Right) -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="position-fixed top-0 end-0 p-3" style="z-index: 1055;">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show shadow" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <h2 class="text-primary fw-bold mb-4">⚙️ User Settings</h2>
+
+  <!-- Profile Configuration -->
+  <div class="card mb-4 p-4 shadow-sm">
+    <h4 class="mb-3">👤 Profile Information</h4>
+    <form method="POST" action="{{ url_for('main.update_profile') }}">
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" class="form-control" id="username" name="username" value="{{ user.username }}" required>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Update Profile</button>
+    </form>
+  </div>
+
+ <!-- Theme Switcher -->
+<div class="card mb-4 p-4 shadow-sm">
+  <h4 class="mb-3">🌓 Theme Preferences</h4>
+  <form method="POST" action="{{ url_for('main.toggle_theme') }}">
+    <div class="form-check form-switch">
+      <input class="form-check-input" type="checkbox" id="themeSwitch" name="theme"
+             onchange="this.form.submit()" {% if theme == 'dark' %}checked{% endif %}>
+      <label class="form-check-label" for="themeSwitch">Enable Dark Mode</label>
+    </div>
+  </form>
+</div>
+
+  <!-- Password Change -->
+  <div class="card mb-4 p-4 shadow-sm">
+    <h4 class="mb-3">🔐 Change Password</h4>
+    <form method="POST" action="{{ url_for('main.update_password') }}">
+      <div class="mb-3">
+        <label for="current_password" class="form-label">Current Password</label>
+        <input type="password" class="form-control" id="current_password" name="current_password" required>
+      </div>
+      <div class="mb-3">
+        <label for="new_password" class="form-label">New Password</label>
+        <input type="password" class="form-control" id="new_password" name="new_password" required>
+      </div>
+      <button type="submit" class="btn btn-warning">Update Password</button>
+    </form>
+  </div>
+
+  <!-- Account Deletion -->
+  <div class="card mb-4 p-4 shadow-sm">
+    <h4 class="mb-3">🗑️ Delete Account</h4>
+    <form method="POST" action="{{ url_for('main.delete_account') }}" onsubmit="return confirm('Are you sure you want to delete your account? This action cannot be undone.');">
+      <button type="submit" class="btn btn-danger">Delete My Account</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

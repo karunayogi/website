@@ -1,0 +1,5 @@
+timestamp,process_name,event_type,details
+2025-08-08 10:21:03,powershell.exe,network_connection,Connected to 103.85.160.25:8080
+2025-08-08 10:21:10,winword.exe,file_write,Modified sensitive_doc.docx
+2025-08-08 10:21:12,regedit.exe,registry_edit,Added suspicious autostart entry
+2025-08-08 10:21:15,cmd.exe,process_start,Launched with elevated privileges
